@@ -21,7 +21,6 @@ imports = [ inputs.gaomon.nixosModules.default ];
 
 programs.gaomontablet = {
   enable = true;
-  user = "alice";
 };
 ```
 
@@ -53,10 +52,9 @@ imports = [ inputs.gaomon.nixosModules.default ];
 
 programs.gaomontablet = {
   enable = true;
-  user = "alice";
 };
 ```
 
 Apply the system configuration, start a new login session, and reconnect the
-tablet. The user account must show the `input` group. USB, hidraw, uinput, and
+tablet. Users must be added to the `input` group to access the device. USB, hidraw, uinput, and
 uhid nodes should then be accessible to that group.
