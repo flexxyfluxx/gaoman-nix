@@ -6,11 +6,6 @@ in {
   options.programs.gaomontablet = {
     enable = lib.mkEnableOption "the GAOMON tablet driver";
 
-    user = lib.mkOption {
-      type = lib.types.str;
-      description = "User account that receives access to tablet input devices.";
-    };
-
     package = lib.mkOption {
       type = lib.types.package;
       default = self.packages.${pkgs.system}.gaomon;
@@ -26,15 +21,7 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.user != "";
-        message = "programs.gaomontablet.user must name the desktop user.";
-      }
-    ];
-
     environment.systemPackages = [ cfg.package ];
-    users.users.${cfg.user}.extraGroups = [ "input" ];
     services.udev.packages = [ cfg.package ];
 
     services.udev.extraRules = ''
